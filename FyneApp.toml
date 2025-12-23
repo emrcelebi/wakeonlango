@@ -1,0 +1,8 @@
+Website = "https://github.com/user/wakeonlan"
+
+[Details]
+Icon = "icon.png"
+Name = "WakeOnLan"
+ID = "com.example.wakeonlan"
+Version = "1.0.0"
+Build = 3
