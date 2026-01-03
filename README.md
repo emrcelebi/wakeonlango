@@ -26,20 +26,28 @@ go build -ldflags="-H windowsgui" -o WakeOnLan.exe .
 ```
 
 ### Ubuntu / Linux
+
+You can use the provided `Makefile` to simplify the process.
+
 1. Install dependencies:
+   ```bash
+   make deps
+   ```
+   Or manually:
    ```bash
    sudo apt-get update
    sudo apt-get install build-essential libgl1-mesa-dev xorg-dev
    ```
-2. Run:
-   ```bash
-   go run .
-   ```
 
-To build for Linux:
-```bash
-go build -o WakeOnLan .
-```
+2. Build and Run:
+   ```bash
+   make build
+   ./WakeOnLan
+   ```
+   Or run directly:
+   ```bash
+   make run
+   ```
 
 ### Cross-Compilation (Building for Linux on Windows)
 
