@@ -104,6 +104,13 @@ func Poweroff(username, ip string) error {
 		return fmt.Errorf("username and IP are required for poweroff")
 	}
 	addr := fmt.Sprintf("%s@%s", username, ip)
-	cmd := exec.Command("ssh", addr, "sudo poweroff")
-	return cmd.Run()
+	// -o BatchMode=yes: Prevents interactive prompts (passwords, host key confirmation)
+	// -o ConnectTimeout=5: Fails fast if host is down
+	cmd := exec.Command("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", addr, "sudo poweroff")
+
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("SSH failed: %w. Output: %s", err, string(output))
+	}
+	return nil
 }
